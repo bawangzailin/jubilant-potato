@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: micr-web
+  servlet:
+    encoding:
+      enabled: true        # 开启 HTTP 编码自动配置
+      charset: utf-8       # 指定默认编码为 UTF-8
+      force: true          # 强制所有请求/响应使用该编码
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+server:
+  port: 8000
+  servlet:
+    context-path: /api
+
+dubbo:
+  registry:
+    address: zookeeper://localhost:2181
+  scan:
+    base-packages: com.bjpowernode.front
+  consumer:
+    check: false #为false表示不检查依赖的dubbo项是否存在
+    timeout: 50000
+    retries: 0
+
+#短信配置
+alicloud:
+  sms:
+    # 阿里云短信API地址（固定）
+    endpoint: dysmsapi.aliyuncs.com
+    # AccessKey ID
+    access-key-id: ${ALICLOUD_ACCESS_KEY_ID}
+    # AccessKey Secret
+    access-key-secret: ${ALICLOUD_ACCESS_KEY_SECRET}
+    sign-name: 速通互联验证码
+    template-code: 100001
+
+realname:
+  url: https://bawangzailin.com
+  appkey: ${ALICLOUD_ACCESS_KEY_ID}
+jwt:
+  SecretKey: "026d12d8e85f4dc7a6734914d05f1cc8"

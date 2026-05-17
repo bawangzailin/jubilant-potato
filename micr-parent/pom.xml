@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bjpowernode</groupId>
+    <artifactId>micr-parent</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>../micr-api</module>
+        <module>../micr-dataservice</module>
+        <module>../micr-web</module>
+        <module>../micr-common</module>
+        <module>../micr-task</module>
+        <module>../micr-pay</module>
+    </modules>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.3</version>
+        <relativePath/>
+    </parent>
+
+    <properties>
+        <!-- 统一JDK版本为17（与Spring Boot 4.0.3适配） -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- 统一依赖版本（适配Spring Boot 4.0.3 + JDK 17） -->
+        <dubbo.version>3.3.0</dubbo.version>          <!-- Dubbo 3.3+ 兼容Spring Boot 4.x -->
+        <zookeeper.version>3.8.4</zookeeper.version>  <!-- Zookeeper稳定版 -->
+        <mybatis.version>4.0.1</mybatis.version>      <!-- MyBatis适配Spring Boot 4.x -->
+        <fastjson.version>2.0.43</fastjson.version>   <!-- Fastjson2兼容JDK 17 -->
+        <swagger.version>2.1.0</swagger.version>      <!-- SpringDoc替代传统Swagger（适配Spring Boot 4.x） -->
+        <jwt.version>0.11.5</jwt.version>
+        <httpclient.version>4.5.14</httpclient.version>
+    </properties>
+
+    <!-- 依赖版本管理（子模块直接引用，无需写版本） -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- 1. Dubbo Spring Boot Starter（适配Spring Boot 4.x） -->
+            <dependency>
+                <groupId>org.apache.dubbo</groupId>
+                <artifactId>dubbo-spring-boot-starter</artifactId>
+                <version>${dubbo.version}</version>
+            </dependency>
+
+            <!-- 2. Zookeeper客户端（Dubbo注册中心） -->
+            <dependency>
+                <groupId>org.apache.dubbo</groupId>
+                <artifactId>dubbo-dependencies-zookeeper-curator5</artifactId>
+                <version>${dubbo.version}</version>
+                <type>pom</type>
+                <exclusions>
+                    <!-- 排除冲突的日志依赖 -->
+                    <exclusion>
+                        <groupId>org.slf4j</groupId>
+                        <artifactId>slf4j-log4j12</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <!-- 3. MyBatis Spring Boot Starter（适配Spring Boot 4.x） -->
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis.version}</version>
+            </dependency>
+
+            <!-- 4. Fastjson2（兼容JDK 17，替代旧版fastjson） -->
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson.version}</version>
+            </dependency>
+
+            <!-- 5. SpringDoc OpenAPI（替代Swagger2，适配Spring Boot 4.x） -->
+            <!-- 传统Swagger2不兼容Spring Boot 3+，推荐用SpringDoc -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${swagger.version}</version>
+            </dependency>
+
+            <!-- 可选：MySQL驱动（MyBatis配套） -->
+            <dependency>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>8.0.33</version>
+                <scope>runtime</scope>
+            </dependency>
+
+            <!--jwt-->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jwt.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+
+<!--            httpclient-->
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>${httpclient.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-parent</artifactId>
+                <version>3.3.6</version> <!-- 这个版本完美支持 JDK17 -->
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 统一编译插件（适配JDK 17） -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

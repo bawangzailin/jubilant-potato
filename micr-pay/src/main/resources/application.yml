@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: micr-pay
+  thymeleaf:
+    cache: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  rabbitmq:
+    host: localhost
+    port: 5672
+    virtual-host: /ylb
+    username: ylb
+    password: aaa123
+server:
+  port: 9000
+  servlet:
+    context-path: /pay
+dubbo:
+  registry:
+    address: zookeeper://localhost:2181
+  scan:
+    base-packages: com.bjpowernode.micrpay
+  consumer:
+    check: false
+    timeout: 50000
+    retries: 0

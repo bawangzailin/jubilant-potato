@@ -1,0 +1,16 @@
+com\bjpowernode\api\model\RechargeRecord.class
+com\bjpowernode\api\pojo\BidInfoProduct.class
+com\bjpowernode\api\pojo\BaseInfo.class
+com\bjpowernode\api\service\InvestService.class
+com\bjpowernode\api\service\RechargeService.class
+com\bjpowernode\api\service\UserService.class
+com\bjpowernode\api\service\ProductService.class
+com\bjpowernode\api\model\User.class
+com\bjpowernode\api\model\IncomeRecord.class
+com\bjpowernode\api\pojo\MultiProduct.class
+com\bjpowernode\api\model\BidInfo.class
+com\bjpowernode\api\pojo\UserAccountInfo.class
+com\bjpowernode\api\service\PlatBaseInfoService.class
+com\bjpowernode\api\model\ProductInfo.class
+com\bjpowernode\api\pojo\InvestRecord.class
+com\bjpowernode\api\model\FinanceAccount.class

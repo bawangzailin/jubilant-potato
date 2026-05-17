@@ -1,0 +1,6 @@
+com\bjpowernode\common\constants\YLBConstant.class
+com\bjpowernode\common\util\JwtUtil.class
+com\bjpowernode\common\enums\RCode.class
+com\bjpowernode\common\util\CommonUtil.class
+com\bjpowernode\common\util\HttpClientUtils.class
+com\bjpowernode\common\constants\RedisKey.class
